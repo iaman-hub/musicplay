@@ -21,7 +21,7 @@ body{transition:background-color .8s,color .8s;margin:0;background:var(--bg);col
 .side.l{left:2vw;transform:rotate(180deg)}.side.r{right:2vw}
 @media (max-width:900px){.side{display:none}}
 .col{position:relative;max-width:480px;margin:0 auto;padding:0 16px 40px;transform:skewY(calc(var(--v)*.08deg))}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.col{transform:none}}
+
 </style>
 </head>
 <body>
@@ -350,7 +350,7 @@ const fixImgs = root => root.querySelectorAll('img[data-img]').forEach(i => { co
 fixImgs(document);
 document.querySelector('.hdr i').style.backgroundImage = `url(${IMG["01"]})`;
 {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = false;
 const root = document.documentElement;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
